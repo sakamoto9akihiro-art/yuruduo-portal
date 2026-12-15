@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episode 08 - ゆるデュオ△</title>
+    <!-- 共通CSSの読み込み -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- STORY詳細 独自スタイル（シリーズ共通仕様） --- */
+        .urabana-trigger-btn { position: fixed; top: 20px; left: 20px; z-index: 1000; background: var(--accent-color); color: white; border: none; padding: 8px 15px; border-radius: 50px; font-weight: bold; font-size: 0.8rem; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: all 0.3s; display: flex; align-items: center; gap: 5px; }
+        .urabana-trigger-btn:hover { transform: scale(1.1) rotate(-5deg); background: var(--sub-accent); }
+
+        .carousel-section { padding: 60px 0; overflow: hidden; background: rgba(0,0,0,0.02); margin-bottom: 40px; position: relative; min-height: 400px; }
+        .carousel-container { display: flex; justify-content: center; align-items: center; gap: 15px; perspective: 1000px; min-height: 300px; }
+        .carousel-item { width: 200px; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; border: 4px solid white; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: all 0.6s; cursor: pointer; opacity: 0.5; transform: scale(0.8); flex-shrink: 0; }
+        .carousel-item.active { width: clamp(280px, 65vw, 600px); opacity: 1; transform: scale(1); z-index: 10; box-shadow: 0 20px 50px rgba(0,0,0,0.25); border-width: 6px; }
+        .carousel-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        .normal-only { display: block !important; }
+        .unsung-only { display: none !important; }
+        body.unsung-mode .normal-only { display: none !important; }
+        body.unsung-mode .unsung-only { display: block !important; }
+
+        /* スプリットレイアウト（旅のスポット） */
+        .spot-list { display: flex; flex-direction: column; gap: 40px; margin-top: 30px; }
+        .spot-item-split { display: flex; align-items: center; gap: 40px; background: var(--card-bg); padding: 25px; border-radius: var(--border-radius); box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.05); transition: transform 0.3s ease; }
+        .spot-item-split:hover { transform: translateY(-3px); }
+        .spot-item-split:nth-child(even) { flex-direction: row-reverse; }
+        .spot-visual { flex: 1.2; overflow: hidden; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .spot-visual img { width: 100%; aspect-ratio: 16/9; object-fit: cover; cursor: zoom-in; transition: transform 0.5s; display: block; }
+        .spot-visual img:hover { transform: scale(1.08); }
+        .spot-info { flex: 1; }
+        .spot-info h4 { font-size: 1.3rem; color: var(--accent-color); margin-bottom: 15px; padding-left: 10px; border-left: 5px solid var(--accent-color); }
+        .spot-info p { font-size: 0.95rem; line-height: 1.8; }
+
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.95); display: none; justify-content: center; align-items: center; z-index: 5000; cursor: zoom-out; }
+        .overlay img { max-width: 90%; max-height: 90%; border-radius: 8px; }
+
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 4000; padding: 20px; backdrop-filter: blur(8px); }
+        .modal-content { background: var(--bg-color); width: 100%; max-width: 800px; max-height: 85vh; border-radius: 25px; overflow-y: auto; padding: 40px; position: relative; border: 2px solid var(--accent-color); }
+        .modal-close { position: absolute; top: 20px; right: 25px; font-size: 2.5rem; cursor: pointer; color: var(--accent-color); }
+        
+        body.unsung-mode .carousel-item img { filter: contrast(1.1) brightness(0.8) sepia(0.2) hue-rotate(-20deg); }
+
+        @media (max-width: 900px) { .spot-item-split, .spot-item-split:nth-child(even) { flex-direction: column; gap: 20px; } }
+    </style>
+</head>
+<body>
+
+    <button class="urabana-trigger-btn" onclick="toggleModal('urabana-modal', true)"><span>△</span> 制作秘話</button>
+
+    <header class="site-header container">
+        <h1 class="logo-title">ゆるデュオ△</h1>
+        <nav class="main-nav">
+            <a href="index.html" class="nav-item">Top</a>
+            <a href="news.html" class="nav-item">News</a>
+            <a href="story.html" class="nav-item active">Story</a>
+            <a href="character.html" class="nav-item">Character</a>
+            <a href="world.html" class="nav-item">World</a>
+            <a href="movie.html" class="nav-item">Movie</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container" style="text-align: center; margin-bottom: 20px;">
+            <div style="font-size: 1rem; font-weight: bold; color: var(--accent-color);">Episode 08</div>
+            <h2 style="font-size: 2rem;">うみニきえたみライ カナえたいねがイ</h2>
+        </div>
+
+        <section class="carousel-section">
+            <div class="carousel-container" id="main-carousel"></div>
+            <div style="text-align: center; margin-top: 30px; display: flex; justify-content: center; gap: 20px;">
+                <button class="nav-item" style="padding: 8px 20px;" onclick="rotateCarousel(-1)">◀ Prev</button>
+                <button class="nav-item" style="padding: 8px 20px;" onclick="rotateCarousel(1)">Next ▶</button>
+            </div>
+        </section>
+
+        <div class="container">
+            <section class="synopsis">
+                <h2 class="tape-header">あらすじ</h2>
+                <div class="card">
+                    <p>セミの声があたりに響くようになった夏、待ちに待った夏休みが始まりました。なでこちゃんも東京に何度か遊びに来るようになり、マコトちゃんはなでこちゃんとの夏休みの思い出を作ることになります。そして、夏休み後半には、ヴェネチアで出会った少女あわもちゃんから、家族で経営しているキャンプ場に誘われます。なでこちゃんと共に、まるで一足早い修学旅行のように沖縄へ向かう事になったマコトちゃん。</p>
+                    <p style="margin-top: 0.5rem;">しかし、この陽気な南国で過ごす時間の中で、なでこちゃんの体に異変が起きてしまい…？</p>
+                    <p style="margin-top: 0.5rem; font-weight: bold;">――――――――生と死が波のように訪れる第8話、始まります。</p>
+                    <p style="margin-top: 0.5rem;">これから観測される結末は、すでに確定した避けようのない死だ。<br>願わくば――――――――</p>
+                </div>
+            </section>
+
+            <section style="margin-top: 50px;">
+                <h2 class="tape-header">旅のスポット</h2>
+                <div class="spot-list">
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/1loop.png" alt="ループ世界（閉じて開いた輪郭）" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4>ループ世界（閉じて開いた輪郭）</h4>
+                            <p>かつて山梨の山で何度も同じ時間を繰り返していた、記憶と夢の狭間の世界です。夏休みの節目ごとにこの世界へ引き戻されたマコトは、バス事故の恐怖に怯えながらも、最後は記憶を持たない状態の自分自身として、孤独にループを繰り返していた制服姿のなでこと再会し、「今度こそ二人で繰り返しを打ち壊す」と固い約束を交わしました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/2gakkou.jpg" alt="学校の空き教室と校門" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4>学校の空き教室と校門</h4>
+                            <p>マコトが専属教師の飯伏先生とマンツーマンで授業を受けている夏休み前の学校です。外見が変わった事情から来年の修学旅行はクラスメイトと別行動になると聞き一抹の寂しさを覚えたマコトでしたが、校門前で迎えに来てくれていたなでこに抱きつかれ、笑顔を取り戻しました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/3mikazukizaidan.jpg" alt="三日月財団（ホテル・クレセント）" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4>三日月財団（ホテル・クレセント）</h4>
+                            <p>異界の調査や保護を行う組織、三日月財団の日本支部です。第3話以来の再訪となったマコト、なでこ、父・ユーリの三人は、職員の口坂本麻利絵と富士宮梅子に体の入れ替わりや過去の経緯をすべて打ち明け、護身用の「電子銃」の使用回数を2回へと強化してもらいました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/4suika.jpg" alt="蛇場見家のリビング" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4>蛇場見家のリビング</h4>
+                            <p>2週間の夏休みを獲得したなでこが泊まりに来ていた、マコトの自宅です。午前中は宿題や受験勉強に励み、お昼にはなでこ特製の冷やし中華とデザートの大玉スイカを堪能しながら、夏休みらしいお出かけの計画を立てました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/5ayuyaki.png" alt="秋川バーベキュー場" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4>秋川バーベキュー場</h4>
+                            <p>東京都西部の武蔵五日市駅近くにある、渓流釣りとバーベキューが楽しめるスポットです。なでことの鮎釣り勝負に挑んだマコトは、一度に3匹の鮎を釣り上げるミラクルを起こして圧勝し、二人で新鮮な鮎の塩焼きを夢中で頬張りました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/6hanabi.jpg" alt="隅田川花火大会" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4>隅田川花火大会</h4>
+                            <p>多くの見物客と屋台で賑わう、東京の夏の風物詩です。マコトとなでこは出店グルメを豪遊しながらパトロール中の麻利絵・梅子と再会し、夜空とスカイツリーを彩る大輪の花火を見上げながら「来年もまた一緒に見よう」と約束しました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/7nahakuukou.png" alt="那覇空港" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4>那覇空港</h4>
+                            <p>沖縄本島の空の玄関口となる空港です。移動中の飛行機で悪夢にうなされていたマコトは、到着して目を覚ますとすぐにお腹を空かせ、なでこが買ってきてくれた出来立ての「ポーたま（ポークたまごおにぎり）」を頬張ってすっかり元気を取り戻しました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/8busena.jpg" alt="ブセナ海中公園" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4>ブセナ海中公園</h4>
+                            <p>ブセナリゾート内に位置し、水深10m以上の海の中をらせん階段で降りて観察できる海中展望塔と美しいビーチがあるスポットです。マコトとなでこは丸窓からカラフルな熱帯魚やサンゴ礁を眺め、散策中のビーチで見知らぬ観光客と陽気に手を振り合って交流しました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/9nagopineapple.jpg" alt="ナゴパイナップルパーク" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4>ナゴパイナップルパーク</h4>
+                            <p>パイナップルや亜熱帯植物、そしてなぜか恐竜のオブジェが立ち並ぶテーマパークです。頭から離れない独特のテーマソングに洗脳（？）されたマコトとなでこは、テンション高く「パイナップル星人」になりきってお土産コーナーでスナックパインなどを買い込みました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/10tyuraumi.jpg" alt="美ら海水族館" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4>美ら海水族館</h4>
+                            <p>巨大なジンベエザメが泳ぐ大水槽やイルカショーが人気の世界有数の水族館です。入り口のジンベエザメ像の前で出会った少女二人組と記念写真を撮り合った後、マコトとなでこは父・ユーリと共に大迫力のジンベエザメや可愛らしいチンアナゴ、イルカたちの見事なジャンプを楽しみました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/11kourikyanpu.jpg" alt="古宇利島キャンプ場" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4>古宇利島キャンプ場</h4>
+                            <p>エメラルドグリーンの海を渡る古宇利大橋の先にある、あわもの家族が経営しているキャンプ場です。ヴェネチアで出会ったあわもと再会したマコトたちは、管理棟の食堂でタコライスや沖縄そば、サーターアンダギーといった沖縄名物料理を満喫しました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/12hajimarinodoukutu.png" alt="始まりの洞窟" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4>始まりの洞窟</h4>
+                            <p>古宇利島のビーチへ向かう途中にある、沖縄版のアダムとイブ伝説（人類発祥の神話）が語り継がれる神秘的な洞窟です。あわもから島に伝わる神話の話を教わったマコトとなでこは、「もしかしたらあり得たかもしれない別の世界」のロマンに思いを馳せました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/13tinuhama.jpg" alt="ティーヌ浜（ハートロック）" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4>ティーヌ浜（ハートロック）</h4>
+                            <p>古宇利島の北側に位置し、波の浸食によってハートの形に見える2つの岩「ハートロック」で有名なビーチです。マコト、なでこ、あわもの三人は透き通る海を背景に、かつての伊豆旅行を思い出しながら体全体で大きなハートを作って記念撮影を楽しみました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/14tokeihama.png" alt="トケイ浜" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4>トケイ浜</h4>
+                            <p>ティーヌ浜の隣にある、透明度が高くサンゴ礁が群生する美しいビーチです。水着に着替えてシュノーケリングを楽しみ、水中で泡の輪を作るバブリングで盛り上がっていた直後、なでこがサンゴの端に溺れる人影を目撃して突然意識を失い、二人とも異界へと引きずり込まれてしまいました。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div style="text-align: center; margin: 80px 0;"><a href="story.html" class="nav-item">ストーリー一覧に戻る</a></div>
+    </main>
+
+    <div id="urabana-modal" class="modal" onclick="toggleModal('urabana-modal', false)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="modal-close" onclick="toggleModal('urabana-modal', false)">&times;</span>
+            <h2 class="tape-header">Urabana - 制作秘話</h2>
+            <div class="urabana-section" style="margin-top: 30px;">
+                <h3>鋭意作成中</h3>
+                <p>しばらくお待ちください</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="image-overlay" class="overlay" onclick="this.style.display='none'"><img id="overlay-img" src=""></div>
+    <footer class="main-footer"><p>&copy; ゆるデュオ△ 制作委員会 / Unsung Duet Project</p></footer>
+
+    <script>
+        const imageAssets = [
+            "04_assets/Story/story08/8main.png",
+            "04_assets/Story/story08/13tinuhama.jpg",
+            "04_assets/Story/story08/14tokeihama.png",
+            "04_assets/Story/story08/10tyuraumi.jpg",
+            "04_assets/Story/story08/6hanabi.jpg"
+        ];
+        let currentIdx = 0;
+        function renderCarousel() {
+            const container = document.getElementById('main-carousel'); container.innerHTML = '';
+            imageAssets.forEach((src, i) => {
+                const item = document.createElement('div'); item.className = `carousel-item ${i === currentIdx ? 'active' : ''}`;
+                item.onclick = () => { currentIdx = i; renderCarousel(); openOverlay(item); };
+                const img = document.createElement('img'); img.src = src; item.appendChild(img); container.appendChild(item);
+            });
+            const activeItem = container.children[currentIdx];
+            if (activeItem) activeItem.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+        function rotateCarousel(dir) { currentIdx = (currentIdx + dir + imageAssets.length) % imageAssets.length; renderCarousel(); }
+        function openOverlay(el) { const overlay = document.getElementById('image-overlay'), overlayImg = document.getElementById('overlay-img'); overlayImg.src = el.tagName === 'IMG' ? el.src : el.querySelector('img').src; overlay.style.display = 'flex'; }
+        function toggleModal(id, show) { document.getElementById(id).style.display = show ? 'flex' : 'none'; }
+        window.onload = renderCarousel;
+    </script>
+</body>
+
+</html>
