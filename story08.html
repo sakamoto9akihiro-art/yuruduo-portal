@@ -21,6 +21,7 @@
         .unsung-only { display: none !important; }
         body.unsung-mode .normal-only { display: none !important; }
         body.unsung-mode .unsung-only { display: block !important; }
+        body.unsung-mode .spot-list.unsung-only { display: flex !important; }
 
         /* スプリットレイアウト（旅のスポット） */
         .spot-list { display: flex; flex-direction: column; gap: 40px; margin-top: 30px; }
@@ -65,7 +66,8 @@
     <main>
         <div class="container" style="text-align: center; margin-bottom: 20px;">
             <div style="font-size: 1rem; font-weight: bold; color: var(--accent-color);">Episode 08</div>
-            <h2 style="font-size: 2rem;">うみニきえたみライ カナえたいねがイ</h2>
+            <h2 class="normal-only" style="font-size: 2rem;">うみニきえたみライ カナえたいねがイ</h2>
+            <h2 class="unsung-only" style="font-size: 2rem; color: var(--accent-color);">うみニきえたみライ カナえたいねがイ</h2>
         </div>
 
         <section class="carousel-section">
@@ -78,18 +80,25 @@
 
         <div class="container">
             <section class="synopsis">
-                <h2 class="tape-header">あらすじ</h2>
-                <div class="card">
+                <h2 class="tape-header normal-only">あらすじ</h2>
+                <h2 class="tape-header unsung-only">異界のあらすじ</h2>
+                <div class="card normal-only">
                     <p>セミの声があたりに響くようになった夏、待ちに待った夏休みが始まりました。なでこちゃんも東京に何度か遊びに来るようになり、マコトちゃんはなでこちゃんとの夏休みの思い出を作ることになります。そして、夏休み後半には、ヴェネチアで出会った少女あわもちゃんから、家族で経営しているキャンプ場に誘われます。なでこちゃんと共に、まるで一足早い修学旅行のように沖縄へ向かう事になったマコトちゃん。</p>
                     <p style="margin-top: 0.5rem;">しかし、この陽気な南国で過ごす時間の中で、なでこちゃんの体に異変が起きてしまい…？</p>
                     <p style="margin-top: 0.5rem; font-weight: bold;">――――――――生と死が波のように訪れる第8話、始まります。</p>
                     <p style="margin-top: 0.5rem;">これから観測される結末は、すでに確定した避けようのない死だ。<br>願わくば――――――――</p>
                 </div>
+                <div class="card unsung-only">
+                    <p>古宇利島の海で遊んでいた最中、突然意識を失ったなでこを助けようと海面を目指したマコトは、暗く音のない死者の海「死んだ海」へと迷い込んでしまいます。</p>
+                    <p style="margin-top: 0.5rem;">そこで出会ったのは、かつて山梨のループ世界を抜けた直後の「もう一人の制服姿のなでこ」でした。三人は彼女のパートナーであるマコトの行方を追い、幽霊海賊船を経て、海の最深部に広がる死者の楽園「竜宮城（ニライカナイ）」へと辿り着きます。</p>
+                    <p style="margin-top: 0.5rem;">しかし、管理者・乙姫から告げられたのは「ここは死者の世界であり、もう一人のなでこは事故でマコトの身代わりとなって命を落としていた」という残酷な真実でした。</p>
+                    <p style="margin-top: 0.5rem;">元の世界へ帰る鳥居の前で取り残された彼女を救うため、マコトは自らの切り札である「秘めごと」の力をすべて代価として差し出し、かつてのバス事故現場へと向かう――。二人の絆と覚悟が確定していた悲しい結末を「反転」させ、もう一つの世界線にも温かな未来を紡ぎ出します。</p>
+                </div>
             </section>
 
             <section style="margin-top: 50px;">
                 <h2 class="tape-header">旅のスポット</h2>
-                <div class="spot-list">
+                <div class="spot-list normal-only">
                     <div class="spot-item-split">
                         <div class="spot-visual"><img src="04_assets/Story/story08/1loop.png" alt="ループ世界（閉じて開いた輪郭）" onclick="openOverlay(this)"></div>
                         <div class="spot-info">
@@ -189,6 +198,58 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="spot-list unsung-only">
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/ikai1.jpg" alt="異界深度5：死んだ海" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4 style="color: var(--accent-color);">異界深度5：死んだ海</h4>
+                            <p>海面へ上がったはずのマコトとなでこが迷い込んだ、暗く生き物の音もしない死者の海です。水中でありながら普通に呼吸ができ、泳いでも疲れを感じない不思議な空間で、寂しさから二人を引き留めようとするクラゲや幽霊たちに対し、マコトとなでこは白浜で見つけたハートや星の石をプレゼントして怖くない姿へと変身させました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/ikai2.jpg" alt="（断章）異界深度5：ミーウティ" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4 style="color: var(--accent-color);">（断章）異界深度5：ミーウティ</h4>
+                            <p>幽霊の案内で荒波と骨が漂う危険な海を越えた先に広がる、無数の結晶が浮かぶ神秘的な海域です。結晶の中からかつて山梨のループ世界を抜けた直後の「もう一人の制服姿のなでこ」を救出した二人は、彼女のパートナーの行方を探す中、襲い来る巨大な骨の怪物に対して強化された電子銃と秘めごとの力で立ち向かい、海面へと脱出しました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/ikai3.jpg" alt="異界深度6：ハキーハイチェー" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4 style="color: var(--accent-color);">異界深度6：ハキーハイチェー</h4>
+                            <p>怪物から逃れて海面へ出た三人の前に現れた、ボロボロの外観とは裏腹に内部は豪華客船のように華やかな幽霊海賊船です。サメの船長から竜宮城への送迎を懸けたカジノ三本勝負（ビリヤード・ダーツ・ポーカー）を挑まれた三人は、ダーツの勝負中になでこの足に機械が露出する変異に見舞われながらも、船長の計らいで竜宮城の門前まで送り届けてもらいました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/ikai4.jpg" alt="異界深度7：竜宮城に行ってみれば" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4 style="color: var(--accent-color);">異界深度7：竜宮城に行ってみれば</h4>
+                            <p>海底にありながら光に満ちた城下町と、ジンベイザメバスで辿り着いた絢爛豪華な竜宮城（ニライカナイ）です。謁見の間で管理者・乙姫から「ここは死者の楽園であり、あなたたちは既に亡くなっている（または仮死状態にある）」という真実を告げられたマコトたちは、互いの元の体を取り戻せる「水の塊」の誘惑を退け、生者の世界へ帰るための門を目指しました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/ikai5.jpg" alt="異界深度8：イチミグソー" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4 style="color: var(--accent-color);">異界深度8：イチミグソー</h4>
+                            <p>元の世界へ繋がる赤い鳥居の門が待つ、色とりどりの魚が道を案内する海面付近の境界領域です。永遠の命を説いて引き留めようとする亡き母・千尋の幻影や無数の蔦の妨害を、電子銃の雷撃と二人のなでこによる連携泳法で突破した一行でしたが、ループの果てにマコトの身代わりとなって事故死していた「もう一人のなでこ」は鳥居をくぐれず、向こう側へ取り残されてしまいました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/ikai6.jpg" alt="静かな海" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4 style="color: var(--accent-color);">静かな海</h4>
+                            <p>鳥居の向こう側に取り残されたもう一人のなでこを救うため、マコトが門に触れて辿り着いた名もなき謎の存在との対話空間です。「救命ボート」の問いかけを通じて自らの信念と救済の覚悟を試されたマコトは、異界で身を守る切り札である「秘めごと」の力をすべて代価として差し出す決断を下し、彼女が命を落とした過去へと送り出されました。</p>
+                        </div>
+                    </div>
+                    <div class="spot-item-split">
+                        <div class="spot-visual"><img src="04_assets/Story/story08/ikai7.jpg" alt="（断章）異界深度8" onclick="openOverlay(this)"></div>
+                        <div class="spot-info">
+                            <h4 style="color: var(--accent-color);">（断章）異界深度8</h4>
+                            <p>謎の存在の力によって送り届けられた、かつて山梨でバス事故が起きた直後の現場です。なでこを失い絶望していた過去の自分自身に喝を入れ、秘めごとと想いの力を振り絞って勇気と「反転」のキーワードを託したことで、ループの歴史を書き換えてもう一つの世界線にも温かな未来を紡ぎました。</p>
+                        </div>
+                    </div>
+                </div>
             </section>
         </div>
 
@@ -208,19 +269,30 @@
 
     <div id="image-overlay" class="overlay" onclick="this.style.display='none'"><img id="overlay-img" src=""></div>
     <footer class="main-footer"><p>&copy; ゆるデュオ△ 制作委員会 / Unsung Duet Project</p></footer>
+    <button class="mode-toggle" onclick="toggleMode()"><span id="toggle-icon">△</span></button>
 
     <script>
-        const imageAssets = [
-            "04_assets/Story/story08/8main.png",
-            "04_assets/Story/story08/13tinuhama.jpg",
-            "04_assets/Story/story08/14tokeihama.png",
-            "04_assets/Story/story08/10tyuraumi.jpg",
-            "04_assets/Story/story08/6hanabi.jpg"
-        ];
-        let currentIdx = 0;
+        const imageAssets = {
+            normal: [
+                "04_assets/Story/story08/8main.png",
+                "04_assets/Story/story08/13tinuhama.jpg",
+                "04_assets/Story/story08/14tokeihama.png",
+                "04_assets/Story/story08/10tyuraumi.jpg",
+                "04_assets/Story/story08/6hanabi.jpg"
+            ],
+            unsung: [
+                "04_assets/Story/story08/ikai4.jpg",
+                "04_assets/Story/story08/ikai1.jpg",
+                "04_assets/Story/story08/ikai6.jpg",
+                "04_assets/Story/story08/1loop.png",
+                "04_assets/Story/story08/ikai5.jpg"
+            ]
+        };
+        let isUnsungMode = false, currentIdx = 0;
         function renderCarousel() {
             const container = document.getElementById('main-carousel'); container.innerHTML = '';
-            imageAssets.forEach((src, i) => {
+            const images = isUnsungMode ? imageAssets.unsung : imageAssets.normal;
+            images.forEach((src, i) => {
                 const item = document.createElement('div'); item.className = `carousel-item ${i === currentIdx ? 'active' : ''}`;
                 item.onclick = () => { currentIdx = i; renderCarousel(); openOverlay(item); };
                 const img = document.createElement('img'); img.src = src; item.appendChild(img); container.appendChild(item);
@@ -228,7 +300,8 @@
             const activeItem = container.children[currentIdx];
             if (activeItem) activeItem.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         }
-        function rotateCarousel(dir) { currentIdx = (currentIdx + dir + imageAssets.length) % imageAssets.length; renderCarousel(); }
+        function toggleMode() { isUnsungMode = !isUnsungMode; document.body.classList.toggle('unsung-mode', isUnsungMode); document.getElementById('toggle-icon').innerText = isUnsungMode ? '●' : '△'; currentIdx = 0; renderCarousel(); }
+        function rotateCarousel(dir) { const images = isUnsungMode ? imageAssets.unsung : imageAssets.normal; currentIdx = (currentIdx + dir + images.length) % images.length; renderCarousel(); }
         function openOverlay(el) { const overlay = document.getElementById('image-overlay'), overlayImg = document.getElementById('overlay-img'); overlayImg.src = el.tagName === 'IMG' ? el.src : el.querySelector('img').src; overlay.style.display = 'flex'; }
         function toggleModal(id, show) { document.getElementById(id).style.display = show ? 'flex' : 'none'; }
         window.onload = renderCarousel;
